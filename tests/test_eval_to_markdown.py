@@ -83,7 +83,7 @@ class Sections(unittest.TestCase):
         out = io.StringIO()
         with redirect_stdout(out):
             self.assertEqual(tool.main([str(EXAMPLE / "eval.json"), "--section", "accuracy"]), 0)
-        self.assertIn("42 of 50 correct", out.getvalue())
+        self.assertIn("44 of 50 correct", out.getvalue())
         with tempfile.TemporaryDirectory() as tmp:
             bad = Path(tmp) / "bad.json"
             bad.write_text("{}", encoding="utf-8")

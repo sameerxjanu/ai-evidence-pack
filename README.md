@@ -60,7 +60,7 @@ Leave out `--section` to print all four in pack order: egress (section 01), acce
 
 `example/hartwell-rowe/` is the pack completed for a fictional law firm, using a recorded test run of the reference pipeline from [permission-aware-search](https://github.com/sameerxjanu/permission-aware-search) graded by private-ai-eval. The tables marked *from the run* are generated from `example/hartwell-rowe/eval.json`, and a test checks they still match it. Everything else describes the test setup, not a live deployment, and the sections a live deployment would need (log location, retention) are left marked "to be completed".
 
-The example keeps its failures in: 42 of 50 questions correct, one wrongly refused question, and four OWASP risks marked "not tested". A pack that shows only passes is not believed.
+The example keeps its failures in: 44 of 50 questions correct, one wrongly refused question, and four OWASP risks marked "not tested". A pack that shows only passes is not believed.
 
 ## Export to PDF
 

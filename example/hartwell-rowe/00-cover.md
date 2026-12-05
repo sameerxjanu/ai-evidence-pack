@@ -6,7 +6,7 @@
 |---|---|
 | Organisation | Hartwell & Rowe LLP (fictional 40-lawyer commercial firm) |
 | System | Answers staff questions from the firm's documents, with a citation to the paragraph, and only from documents the person may open |
-| Version covered | Reference pipeline (published as permission-aware-search), as run in [vardith-demo](https://github.com/sameerxjanu/vardith-demo) commit `7520959`, GitHub Actions run 47563727129, 5 December 2026 |
+| Version covered | Reference pipeline (published as permission-aware-search), as run in [vardith-demo](https://github.com/sameerxjanu/vardith-demo) commit `61f44ec`, GitHub Actions run 47567391818, 5 December 2026 |
 | Pack owner | Head of IT (fictional) |
 | Date of this pack | 5 December 2026 |
 | Next review | After any change to the model, the prompt or the access rules |

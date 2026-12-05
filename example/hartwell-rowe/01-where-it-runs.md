@@ -33,7 +33,7 @@ Nothing in the chain uses a network connection. The models are downloaded when t
 
 ## Network egress test (*from the run*)
 
-**Outbound access: blocked** (tested at 2026-12-05T20:25:36Z).
+**Outbound access: blocked** (tested at 2026-12-05T21:12:22Z).
 
 | Probe | Target | Result | Exact error |
 |---|---|---|---|
