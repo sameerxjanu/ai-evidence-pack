@@ -18,7 +18,7 @@ cp -r template my-pack
 
 Then fill in `my-pack/*.md`. A finished example is in `example/hartwell-rowe/`.
 
-If you test your system with [private-ai-eval](https://github.com/sameerxjanu/private-ai-eval), the egress, access, accuracy and red-team tables can be generated from its graded `eval.json` (Python 3.9 or later, no packages):
+If you test your system with [private-ai-eval](https://github.com/sameerxjanu/private-ai-eval), the egress, access, accuracy and red-team tables can be generated from its graded `eval.json` (Python 3.10 or later, no packages):
 
 ```
 python3 tools/eval_to_markdown.py example/hartwell-rowe/eval.json --section access --firm example/hartwell-rowe/firm.json
