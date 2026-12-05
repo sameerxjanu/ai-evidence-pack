@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.DS_Store
+pack.md
+pack.pdf
