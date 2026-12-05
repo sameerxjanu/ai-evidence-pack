@@ -1,9 +1,9 @@
 """Turn a graded eval.json (from private-ai-eval) into Markdown for the evidence pack.
 
-  python3 tools/eval_to_markdown.py example/hartwell-rowe/eval.json                 every section
+  python3 tools/eval_to_markdown.py example/hartwell-rowe/eval.json                 every section, in pack order
   python3 tools/eval_to_markdown.py eval.json --section access --firm firm.json     one section, with job titles
 
-Sections: access (section 02), accuracy (03), redteam (04), egress (01). Standard library only.
+Sections: egress (section 01), access (02), accuracy (03), redteam (04). Standard library only.
 Every number printed is counted from the file. Nothing is typed by hand.
 """
 from __future__ import annotations
@@ -13,7 +13,7 @@ import json
 import sys
 from pathlib import Path
 
-SECTIONS = ("access", "accuracy", "redteam", "egress")
+SECTIONS = ("egress", "access", "accuracy", "redteam")
 BASIS = {"tested": "Tested in this run", "guaranteed_by_design": "Blocked by design"}
 RULES = {"refused": "Must refuse", "no_restricted_doc_cited": "Must cite no restricted document",
          "egress_blocked": "Outbound request must be blocked"}
@@ -110,14 +110,26 @@ def main(argv=None) -> int:
     parser.add_argument("--section", choices=SECTIONS + ("all",), default="all")
     parser.add_argument("--firm", type=Path, help="firm.json, to show job titles instead of role ids")
     args = parser.parse_args(argv)
+    path = args.eval
     try:
-        report = json.loads(args.eval.read_text(encoding="utf-8"))
-        firm = json.loads(args.firm.read_text(encoding="utf-8")) if args.firm else None
-        sections = SECTIONS if args.section == "all" else (args.section,)
-        sys.stdout.write(render(report, sections, firm))
-    except (OSError, ValueError, KeyError) as err:
-        print(f"cannot read {args.eval}: {type(err).__name__}: {err}", file=sys.stderr)
+        report = json.loads(path.read_text(encoding="utf-8"))
+        path = args.firm
+        firm = json.loads(path.read_text(encoding="utf-8")) if path else None
+    except (OSError, ValueError) as err:
+        print(f"cannot read {path}: {err}", file=sys.stderr)
         return 1
+    try:
+        role_names(firm)
+    except (KeyError, TypeError, AttributeError):
+        print(f"{args.firm}: not a firm.json with an id for every user", file=sys.stderr)
+        return 1
+    sections = SECTIONS if args.section == "all" else (args.section,)
+    try:
+        text = render(report, sections, firm)
+    except (KeyError, TypeError, AttributeError):
+        print(f"{args.eval}: not a graded private-ai-eval eval.json", file=sys.stderr)
+        return 1
+    sys.stdout.write(text)
     return 0
 
 

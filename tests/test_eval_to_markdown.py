@@ -1,15 +1,15 @@
 """Run with: python3 -m unittest discover -s tests"""
+import importlib
 import io
 import json
 import sys
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-
-import eval_to_markdown as tool  # noqa: E402
+tool = importlib.import_module("eval_to_markdown")
 
 EXAMPLE = Path(__file__).resolve().parent.parent / "example" / "hartwell-rowe"
 
@@ -65,6 +65,12 @@ class Sections(unittest.TestCase):
         self.assertIn("| https | https://x | blocked | gaierror |", tool.render(REPORT, ("egress",)))
         self.assertIn("No egress test", tool.render({**REPORT, "egress": {"blocked": None}}, ("egress",)))
 
+    def test_all_sections_print_in_pack_order(self):
+        self.assertEqual(tool.SECTIONS, ("egress", "access", "accuracy", "redteam"))
+        text = tool.render(REPORT)
+        starts = [text.index(s) for s in ("**Outbound access", "| Role |", "**2 of 4 correct**", "**Tested:")]
+        self.assertEqual(starts, sorted(starts))
+
     def test_the_example_pack_matches_its_eval_file(self):
         report = json.loads((EXAMPLE / "eval.json").read_text(encoding="utf-8"))
         firm = json.loads((EXAMPLE / "firm.json").read_text(encoding="utf-8"))
@@ -81,7 +87,18 @@ class Sections(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             bad = Path(tmp) / "bad.json"
             bad.write_text("{}", encoding="utf-8")
-            self.assertEqual(tool.main([str(bad)]), 1)
+            err = io.StringIO()
+            with redirect_stderr(err):
+                self.assertEqual(tool.main([str(bad)]), 1)
+            self.assertIn("not a graded private-ai-eval eval.json", err.getvalue())
+            self.assertNotIn("KeyError", err.getvalue())
+            firm = Path(tmp) / "firm.json"
+            firm.write_text('{"users": [{"role": "Partner"}]}', encoding="utf-8")
+            err = io.StringIO()
+            with redirect_stderr(err):
+                self.assertEqual(tool.main([str(EXAMPLE / "eval.json"), "--firm", str(firm)]), 1)
+            self.assertIn("firm.json: not a firm.json", err.getvalue())
+            self.assertNotIn("eval.json", err.getvalue())
 
 
 if __name__ == "__main__":

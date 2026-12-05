@@ -1,5 +1,7 @@
 # ai-evidence-pack
 
+[![tests](https://github.com/sameerxjanu/ai-evidence-pack/actions/workflows/test.yml/badge.svg)](https://github.com/sameerxjanu/ai-evidence-pack/actions/workflows/test.yml)
+
 A fill-in template for the evidence an auditor, a customer's security team or a regulator asks for about an internal AI system.
 
 It is for the person who has to show how an AI assistant over the organisation's documents is controlled: where it runs, who can see what, how accurate it is, how it was attacked, what is logged, what it is built from, who else touches the data, and how to run it without the supplier.
@@ -9,14 +11,14 @@ Each section is a Markdown file. Copy the folder, fill in the brackets, delete w
 ## Quick start
 
 ```
-git clone <this repository>
+git clone https://github.com/sameerxjanu/ai-evidence-pack.git
 cd ai-evidence-pack
 cp -r template my-pack
 ```
 
 Then fill in `my-pack/*.md`. A finished example is in `example/hartwell-rowe/`.
 
-If you test your system with [private-ai-eval](https://github.com/sameerxjanu/private-ai-eval), the access, accuracy, red-team and egress tables can be generated from its graded `eval.json` (Python 3.9 or later, no packages):
+If you test your system with [private-ai-eval](https://github.com/sameerxjanu/private-ai-eval), the egress, access, accuracy and red-team tables can be generated from its graded `eval.json` (Python 3.9 or later, no packages):
 
 ```
 python3 tools/eval_to_markdown.py example/hartwell-rowe/eval.json --section access --firm example/hartwell-rowe/firm.json
@@ -38,7 +40,7 @@ Access errors in this run:
 | t34 | Trainee | By what date will we ask the tribunal to order exchange of witness statements? | answer | refused |
 ```
 
-Leave out `--section` to print all four.
+Leave out `--section` to print all four in pack order: egress (section 01), access, accuracy, then red team.
 
 ## The pack, section by section
 
